@@ -93,8 +93,8 @@ data-ciphers {{ item.data_ciphers | default("CHACHA20-POLY1305:AES-256-GCM:AES-1
 # Cipher for fallback if negotiation fails
 data-ciphers-fallback {{ item.data_ciphers_fallback | default("AES-256-GCM") }}
 
-# Decompress downlink packets, but never send compressed
-allow-compression asym
+# Refuse compression
+allow-compression no
 
 # If hostname resolution fails, retry this number of seconds before failing
 resolv-retry {{ firewall_openvpn_client_resolv_retry }}
